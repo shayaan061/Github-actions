@@ -1,0 +1,16 @@
+name: My First Action
+on : [push]
+jobs:
+    build:
+         runs-on: ubuntu-latest
+         steps:
+            - name: Checkout code
+              uses: actions/checkout@v2
+            - name: Set up Node.js
+              uses: actions/setup-node@v2
+              with:
+                node-version: '18'
+            - name: Check Node version
+              run: node -v
+            - name: Run Application
+              run: node index.js
